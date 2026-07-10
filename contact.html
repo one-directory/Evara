@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>Contact Us | Evara Beach Resort</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+<style>
+/* =============================================================
+   EVARA BEACH RESORT — CONTACT PAGE (self-contained)
+   Header CSS below is copied 1:1 from Style.css / about.html so
+   this page matches the homepage header exactly at every
+   breakpoint (mobile, tablet, desktop).
+============================================================== */
+
+:root {
+  --color-maroon: #6b1f2a;
+  --color-cream: #f8f4ec;
+  --color-white: #ffffff;
+  --color-gold: #f8b530;
+  --color-text: #130e0e;
+  --color-text-light: #141111;
+  --font-heading: 'Playfair Display', serif;
+  --font-body: 'Poppins', sans-serif;
+  --radius: 12px;
+  --shadow-soft: 0 10px 26px rgba(0, 0, 0, 0.1);
+  --shadow-strong: 0 18px 40px rgba(0, 0, 0, 0.18);
+  --transition: 0.4s ease;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+  width: 100%;
+  max-width: 100%;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--color-text);
+  background-color: var(--color-white);
+  line-height: 1.6;
+  overflow-x: hidden;
+  width: 100%;
+  max-width: 100%;
+  position: relative;
+}
+
+img { max-width: 100%; display: block; }
+a { text-decoration: none; color: inherit; }
+ul { list-style: none; }
+
+/* ---------- BUTTONS ---------- */
+.btn {
+  display: inline-block;
+  padding: 0.9rem 2.3rem;
+  border-radius: var(--radius);
+  font-size: 0.85rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  transition: all var(--transition);
+  cursor: pointer;
+  border: none;
+  font-family: var(--font-body);
+}
+.btn--primary {
+  background-color: var(--color-gold);
+  color: var(--color-maroon);
+  box-shadow: var(--shadow-soft);
+}
+.btn--primary:hover {
+  background-color: var(--color-maroon);
+  color: var(--color-white);
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-strong);
+}
+.btn--outline {
+  border: 1.5px solid var(--color-maroon);
+  color: var(--color-maroon);
+  background: none;
+}
+.btn--outline:hover {
+  background-color: var(--color-maroon);
+  color: var(--color-white);
+  transform: translateY(-3px);
+}
+.btn--full { width: 100%; text-align: center; }
+
+/* Compact CTA in the header ribbon — identical to homepage:
+   fixed per-breakpoint sizes (not vw-based) so it renders the
+   same on first paint and after scroll on every mobile browser. */
+.btn--book {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.6rem 1.5rem;
+  font-size: 0.75rem;
+  margin-left: 0.8rem;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* ---------- HEADER (copied 1:1 from Style.css) ---------- */
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  max-width: 100vw;
+  z-index: 1000;
+  background-color: transparent;
+  box-shadow: none;
+  transition: background-color var(--transition), box-shadow var(--transition), padding var(--transition);
+  padding: 1.3rem 0;
+  overflow: visible;
+  transform: translateZ(0);
+  -webkit-transform: translateZ(0);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  will-change: transform;
+}
+
+.header__container {
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 0 1.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: nowrap;
+  gap: 0.5rem;
+  width: 100%;
+}
+
+.header__actions {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--color-white);
+  transition: color var(--transition);
+  min-width: 0;
+  flex-shrink: 1;
+}
+
+.logo__mark {
+  height: 70px;
+  width: auto;
+  max-width: 190px;
+  object-fit: contain;
+  flex-shrink: 0;
+  transition: height var(--transition);
+  filter: drop-shadow(0 1px 4px rgba(0, 0, 0, 0.35));
+}
+
+.logo__text {
+  font-family: var(--font-heading);
+  font-size: 1.4rem;
+  font-weight: 200;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.logo__text span {
+  color: var(--color-gold);
+  font-weight: 500;
+}
+
+.nav__list {
+  display: flex;
+  gap: 1.2rem;
+}
+
+.nav__link {
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-white);
+  position: relative;
+  transition: color var(--transition);
+}
+
+.header.header--scrolled {
+  background-color: var(--color-cream);
+  box-shadow: var(--shadow-soft);
+  padding: 0.8rem 0;
+}
+
+.header.header--scrolled .logo,
+.header.header--scrolled .nav__link {
+  color: var(--color-maroon);
+}
+
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  width: 32px;
+  height: 32px;
+  min-width: 32px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  z-index: 1001;
+  flex-shrink: 0;
+}
+
+.nav-toggle span {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background-color: var(--color-white);
+  border-radius: 2px;
+  transition: background-color var(--transition), transform var(--transition), opacity var(--transition);
+  transform-origin: center;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.75));
+}
+
+.header--scrolled .nav-toggle span { background-color: var(--color-maroon); }
+
+.nav-toggle--active span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.nav-toggle--active span:nth-child(2) { opacity: 0; }
+.nav-toggle--active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+.nav-toggle--active span { background-color: var(--color-maroon); }
+
+/* ---------- NAV DROPDOWN — Rooms / Nearby Experience ---------- */
+.nav__item--dropdown { position: relative; }
+.nav__link--dropdown { display: inline-flex; align-items: center; }
+
+.nav__dropdown {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  min-width: 240px;
+  background-color: var(--color-maroon);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-strong);
+  padding: 0.6rem;
+  z-index: 50;
+}
+
+.nav__dropdown-link {
+  display: block;
+  padding: 0.65rem 0.9rem;
+  font-size: 0.82rem;
+  letter-spacing: 0.02em;
+  color: var(--color-white);
+  border-radius: calc(var(--radius) - 6px);
+  white-space: nowrap;
+}
+
+.nav__dropdown-link:hover { background-color: var(--color-gold); color: var(--color-maroon); }
+
+@media (min-width: 769px) {
+  .nav__item--dropdown:hover .nav__dropdown,
+  .nav__item--dropdown.nav__item--open .nav__dropdown { display: block; }
+}
+
+@media (max-width: 768px) {
+  .nav__item--dropdown { width: 100%; text-align: center; }
+  .nav__link--dropdown { justify-content: center; }
+  .nav__dropdown {
+    display: none;
+    position: static;
+    transform: none;
+    min-width: 0;
+    width: 100%;
+    box-shadow: none;
+    border-radius: var(--radius);
+    margin-top: 0.5rem;
+    padding: 0.4rem;
+  }
+  .nav__item--dropdown.nav__item--open .nav__dropdown { display: block; }
+  .nav__dropdown-link { color: var(--color-white); text-align: center; padding: 0.55rem 0.9rem; font-size: 0.78rem; }
+  .nav__dropdown-link:hover { background-color: var(--color-gold); color: var(--color-maroon); }
+}
+
+/* ---------- SCROLL REVEAL ---------- */
+[data-animate] { opacity: 0; transition: opacity 0.9s ease, transform 0.9s ease; }
+[data-animate="slide-left"] { transform: translateX(-60px); }
+[data-animate="slide-right"] { transform: translateX(60px); }
+[data-animate="fade-up"] { transform: translateY(50px); }
+[data-animate].is-visible { opacity: 1; transform: none; }
+
+/* ---------- PAGE HERO BANNER (identical to about.html) ---------- */
+.page-hero {
+  position: relative;
+  height: 60vh;
+  height: 60dvh;
+  min-height: 420px;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+}
+.page-hero__bg-wrap {
+  position: absolute; inset: 0; z-index: 0;
+  width: 100%; height: 100%;
+}
+.page-hero__bg {
+  position: absolute; inset: 0; z-index: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+.page-hero__overlay {
+  position: absolute; inset: 0; z-index: 1;
+  background: linear-gradient(to top, rgba(20,10,10,0.72) 0%, rgba(20,10,10,0.3) 55%, rgba(20,10,10,0.35) 100%);
+}
+.page-hero__content {
+  position: relative; z-index: 2; width: 100%;
+  padding: 0 3rem 3rem; color: var(--color-white);
+}
+.page-hero__eyebrow {
+  display: inline-block; color: var(--color-gold); text-transform: uppercase;
+  letter-spacing: 0.18em; font-size: 0.8rem; font-weight: 500; margin-bottom: 0.8rem;
+}
+.page-hero__heading {
+  font-family: var(--font-heading); font-weight: 700;
+  font-size: clamp(2rem, 4.2vw, 3.2rem);
+}
+
+/* ---------- SECTION LABEL (shared) ---------- */
+.section-label {
+  color: var(--color-gold); text-transform: uppercase; letter-spacing: 0.15em;
+  font-size: 0.8rem; font-weight: 500;
+}
+
+/* ---------- CONTACT INFO SECTION ---------- */
+.contact-info {
+  padding: 6.5rem 3rem 2rem;
+  background-color: var(--color-cream);
+}
+.contact-info__header {
+  max-width: 640px; margin: 0 auto 3.5rem; text-align: center;
+}
+.contact-info__heading {
+  font-family: var(--font-heading);
+  font-size: clamp(1.9rem, 3.2vw, 2.7rem);
+  color: var(--color-maroon);
+  margin: 1rem 0 1rem;
+  line-height: 1.25;
+}
+.contact-info__subtitle { color: var(--color-text-light); }
+.contact-info__grid {
+  max-width: 1100px; margin: 0 auto;
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.6rem;
+}
+.contact-card {
+  background-color: var(--color-white);
+  border-radius: var(--radius);
+  padding: 2.2rem 1.6rem;
+  text-align: center;
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+.contact-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-strong); }
+.contact-card__icon {
+  display: flex; align-items: center; justify-content: center;
+  width: 56px; height: 56px; margin: 0 auto 1.2rem;
+  border-radius: 50%; background-color: var(--color-maroon); color: var(--color-gold);
+}
+.contact-card__icon svg { width: 24px; height: 24px; }
+.contact-card__title {
+  font-family: var(--font-heading); font-size: 1.05rem; font-weight: 600;
+  color: var(--color-maroon); margin-bottom: 0.6rem;
+}
+.contact-card__text { font-size: 0.9rem; color: var(--color-text-light); }
+.contact-card__text a { transition: color 0.3s ease; }
+.contact-card__text a:hover { color: var(--color-maroon); text-decoration: underline; }
+
+/* ---------- CONTACT FORM + SIDE INFO SECTION ---------- */
+.contact-main {
+  padding: 6.5rem 3rem;
+  background-color: var(--color-white);
+}
+.contact-main__container {
+  max-width: 1200px; margin: 0 auto;
+  display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 4rem;
+}
+.contact-form-wrap {
+  background-color: var(--color-cream);
+  border-radius: var(--radius);
+  padding: 3rem;
+  box-shadow: var(--shadow-soft);
+}
+.contact-form-wrap__heading {
+  font-family: var(--font-heading); font-size: clamp(1.5rem, 2.4vw, 1.9rem);
+  color: var(--color-maroon); margin-bottom: 0.5rem;
+}
+.contact-form-wrap__subtitle { color: var(--color-text-light); margin-bottom: 2rem; font-size: 0.92rem; }
+
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+.form-group { margin-bottom: 1.3rem; }
+.form-group label {
+  display: block; font-size: 0.8rem; letter-spacing: 0.03em; text-transform: uppercase;
+  color: var(--color-maroon); margin-bottom: 0.5rem; font-weight: 500;
+}
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 0.85rem 1rem;
+  border: 1.5px solid rgba(107, 31, 42, 0.2);
+  border-radius: calc(var(--radius) - 4px);
+  background-color: var(--color-white);
+  font-family: var(--font-body);
+  font-size: 0.92rem;
+  color: var(--color-text);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+.form-group input::placeholder,
+.form-group textarea::placeholder { color: rgba(20, 17, 17, 0.4); }
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--color-maroon);
+  box-shadow: 0 0 0 3px rgba(107, 31, 42, 0.12);
+}
+.form-group textarea { resize: vertical; min-height: 130px; }
+
+.contact-side {
+  display: flex; flex-direction: column; gap: 1.6rem;
+}
+.contact-side__image {
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow-strong);
+  height: 260px;
+}
+.contact-side__panel {
+  background-color: var(--color-maroon);
+  color: var(--color-white);
+  border-radius: var(--radius);
+  padding: 2.2rem;
+  box-shadow: var(--shadow-soft);
+}
+.contact-side__panel-title {
+  font-family: var(--font-heading); font-size: 1.2rem; font-weight: 600; margin-bottom: 1.1rem;
+}
+.contact-side__hours { display: flex; flex-direction: column; gap: 0.7rem; }
+.contact-side__hours li {
+  display: flex; justify-content: space-between; font-size: 0.88rem;
+  color: rgba(255, 255, 255, 0.85); padding-bottom: 0.6rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+.contact-side__hours li:last-child { border-bottom: none; padding-bottom: 0; }
+.contact-side__hours span:first-child { color: var(--color-gold); font-weight: 500; }
+
+/* ---------- MAP SECTION ---------- */
+.map-section {
+  padding: 0 3rem 6.5rem;
+  background-color: var(--color-white);
+}
+.map-section__header {
+  max-width: 640px; margin: 0 auto 2.5rem; text-align: center;
+}
+.map-section__heading {
+  font-family: var(--font-heading);
+  font-size: clamp(1.8rem, 3vw, 2.6rem);
+  color: var(--color-maroon);
+  margin: 1rem 0 0;
+}
+.map-section__frame {
+  max-width: 1200px; margin: 0 auto;
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow-strong);
+  border: 6px solid var(--color-white);
+  outline: 1px solid rgba(107, 31, 42, 0.12);
+}
+.map-section__frame iframe {
+  width: 100%;
+  height: 420px;
+  border: 0;
+  display: block;
+}
+
+/* ---------- FOOTER (identical to about.html) ---------- */
+.footer { background-color: var(--color-maroon); color: rgba(255, 255, 255, 0.85); padding: 5rem 3rem 0; }
+.footer__container {
+  max-width: 1300px; margin: 0 auto;
+  display: grid; grid-template-columns: 1.3fr 1fr 1.2fr; gap: 3rem;
+  padding-bottom: 3.5rem; border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+.footer__logo { display: inline-flex; align-items: center; gap: 0.6rem; color: var(--color-white); margin-bottom: 1.2rem; }
+.footer__logo-mark { width: 120px; height: 82px; color: var(--color-gold); flex-shrink: 0; }
+.footer__logo-text { font-family: var(--font-heading); font-size: 1.5rem; font-weight: 600; display: flex; flex-direction: column; line-height: 1.15; }
+.footer__logo-text span { font-family: var(--font-body); font-size: 0.7rem; font-weight: 400; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-gold); }
+.footer__desc { font-size: 0.88rem; line-height: 1.7; color: rgba(255, 255, 255, 0.7); max-width: 320px; margin-bottom: 1.6rem; }
+.footer__socials { display: flex; gap: 0.8rem; }
+.footer__social-icon {
+  display: flex; align-items: center; justify-content: center; width: 40px; height: 40px;
+  border-radius: 50%; border: 1.5px solid rgba(255, 255, 255, 0.3); color: var(--color-white);
+  transition: background-color 0.35s ease, border-color 0.35s ease, transform 0.35s ease, color 0.35s ease;
+}
+.footer__social-icon svg { width: 18px; height: 18px; }
+.footer__social-icon:hover { background-color: var(--color-gold); border-color: var(--color-gold); color: var(--color-maroon); transform: translateY(-3px); }
+.footer__col-title {
+  font-family: var(--font-heading); font-size: 1.05rem; font-weight: 600; color: var(--color-white);
+  margin-bottom: 1.4rem; position: relative; padding-bottom: 0.7rem;
+}
+.footer__col-title::after { content: ''; position: absolute; bottom: 0; left: 0; width: 32px; height: 2px; background-color: var(--color-gold); }
+.footer__col--links { justify-self: center; }
+.footer__links { display: flex; flex-direction: column; gap: 0.8rem; }
+.footer__links a { font-size: 0.88rem; color: rgba(255, 255, 255, 0.75); transition: color 0.3s ease, padding-left 0.3s ease; }
+.footer__links a:hover { color: var(--color-gold); padding-left: 4px; }
+.footer__contact { display: flex; flex-direction: column; gap: 1.1rem; }
+.footer__contact li { display: flex; align-items: flex-start; gap: 0.7rem; font-size: 0.88rem; color: rgba(255, 255, 255, 0.8); line-height: 1.5; }
+.footer__contact svg { width: 18px; height: 18px; flex-shrink: 0; margin-top: 2px; color: var(--color-gold); }
+.footer__contact a { color: rgba(255, 255, 255, 0.8); transition: color 0.3s ease; }
+.footer__contact a:hover { color: var(--color-gold); }
+.footer__bottom { max-width: 1300px; margin: 0 auto; padding: 1.6rem 0; text-align: center; }
+.footer__bottom p { font-size: 0.78rem; letter-spacing: 0.03em; color: rgba(255, 255, 255, 0.55); }
+
+/* ---------- RESPONSIVE — HEADER (copied 1:1 from Style.css) ---------- */
+
+/* Tablet */
+@media (max-width: 992px) {
+  .logo__mark { height: 64px; }
+
+  .contact-info { padding: 5rem 1.5rem 2rem; }
+  .contact-info__grid { grid-template-columns: repeat(2, 1fr); }
+  .contact-main { padding: 5rem 1.5rem; }
+  .contact-main__container { grid-template-columns: 1fr; gap: 3rem; }
+  .contact-side__image { height: 220px; }
+  .map-section { padding: 0 1.5rem 5rem; }
+  .footer { padding: 4rem 1.5rem 0; }
+  .footer__container { grid-template-columns: 1fr 1fr; gap: 2.5rem; }
+  .footer__col--brand { grid-column: span 2; }
+  .footer__col--links { justify-self: start; }
+}
+
+/* Mobile — matches homepage exactly: Book Now + hamburger
+   guaranteed visible, logo/text sizing identical. */
+@media (max-width: 768px) {
+  .header { padding: 1rem 0; }
+  .header.header--scrolled { padding: 0.75rem 0; }
+
+  .header__container { padding: 0 1rem; gap: 0.4rem; }
+
+  .logo__mark { height: 62px; max-width: 165px; }
+  .logo__text { display: none; }
+
+  .btn--book { padding: 0.55rem 1.1rem; font-size: 0.68rem; margin-left: 0.5rem; }
+
+  .nav-toggle { width: 34px; height: 34px; min-width: 34px; }
+  .nav-toggle span { width: 24px; }
+
+  .nav {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background-color: var(--color-cream);
+    box-shadow: var(--shadow-soft);
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height var(--transition);
+  }
+  .nav.nav--open { max-height: 80vh; overflow-y: auto; }
+
+  .nav__list { flex-direction: column; align-items: center; gap: 1.4rem; padding: 1.6rem 0; }
+  .nav__link { color: var(--color-maroon); }
+  .nav-toggle { display: flex; }
+
+  .page-hero { height: 55vh; min-height: 380px; }
+  .page-hero__content { padding: 0 1.5rem 2rem; }
+  .contact-form-wrap { padding: 2rem; }
+  .form-row { grid-template-columns: 1fr; gap: 0; }
+  .contact-side__panel { padding: 1.8rem; }
+  .map-section__frame iframe { height: 340px; }
+}
+
+@media (max-width: 600px) {
+  .page-hero { height: 50vh; min-height: 340px; }
+  .contact-info__grid { grid-template-columns: 1fr; }
+  .footer__container { grid-template-columns: 1fr; text-align: center; }
+  .footer__col--brand { grid-column: auto; }
+  .footer__logo, .footer__desc { margin-left: auto; margin-right: auto; }
+  .footer__socials { justify-content: center; }
+  .footer__col--links { justify-self: center; }
+  .footer__col-title::after { left: 50%; transform: translateX(-50%); }
+  .footer__contact li { justify-content: center; text-align: left; }
+}
+
+@media (max-width: 480px) {
+  .btn { padding: 0.8rem 1.7rem; font-size: 0.78rem; }
+
+  .logo__mark { height: 56px; max-width: 135px; }
+
+  .btn--book { padding: 0.5rem 0.9rem; font-size: 0.63rem; margin-left: 0.4rem; }
+
+  .nav-toggle { width: 30px; height: 30px; min-width: 30px; }
+  .nav-toggle span { width: 21px; }
+}
+
+@media (max-width: 360px) {
+  .header__container { padding: 0 0.7rem; gap: 0.3rem; }
+
+  .logo__mark { height: 50px; max-width: 118px; }
+
+  .btn--book { padding: 0.45rem 0.75rem; font-size: 0.6rem; margin-left: 0.3rem; }
+}
+</style>
+</head>
+<body>
+
+  <!-- =========================================================
+       HEADER — identical markup/behavior to about.html
+  ========================================================== -->
+  <header class="header" id="header">
+    <div class="header__container">
+      <a href="index.html#hero" class="logo">
+        <img src="IMAGES/finallogo.png" alt="Evara logo" class="logo__mark" />
+        <span class="logo__text"> <span></span></span>
+      </a>
+      <div class="header__actions">
+        <nav class="nav" id="nav">
+          <ul class="nav__list">
+            <li><a href="index.html#hero" class="nav__link">Home</a></li>
+            <li><a href="about.html" class="nav__link">About</a></li>
+
+            <li class="nav__item nav__item--dropdown">
+              <a href="#" class="nav__link nav__link--dropdown">Rooms</a>
+              <ul class="nav__dropdown">
+                <li><a href="dbalcony.html" class="nav__dropdown-link">Double Room with Balcony</a></li>
+                <li><a href="deluxe.html" class="nav__dropdown-link">Double Room with Sea View</a></li>
+                <li><a href="suite.html" class="nav__dropdown-link">Suite with Sea View</a></li>
+              </ul>
+            </li>
+
+            <li class="nav__item nav__item--dropdown">
+              <a href="#" class="nav__link nav__link--dropdown">Nearby Experience</a>
+              <ul class="nav__dropdown">
+                <li><a href="nearby.html" class="nav__dropdown-link">Nearby Places</a></li>
+                <li><a href="heritage.html" class="nav__dropdown-link">Heritage</a></li>
+              </ul>
+            </li>
+
+            <li><a href="contact.html" class="nav__link">Contact</a></li>
+          </ul>
+        </nav>
+
+        <a href="booknow.html" class="btn btn--primary btn--book">Book Now</a>
+
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- =========================================================
+         PAGE HERO BANNER
+    ========================================================== -->
+    <section class="page-hero" id="page-hero">
+      <div class="page-hero__bg-wrap">
+        <img class="page-hero__bg" src="IMAGES/Evara1 (2).png" alt="Evara Beach Resort at dusk">
+      </div>
+      <div class="page-hero__overlay"></div>
+      <div class="page-hero__content">
+        <span class="page-hero__eyebrow">Get In Touch</span>
+        <h1 class="page-hero__heading">We'd Love to<br />Hear From You</h1>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         CONTACT INFORMATION SECTION
+    ========================================================== -->
+    <section class="contact-info" id="contact-info">
+      <div class="contact-info__header" data-animate="fade-up">
+        <span class="section-label">Contact Information</span>
+        <h2 class="contact-info__heading">Reach Us Anytime</h2>
+        <p class="contact-info__subtitle">
+          Questions about your stay, a special request, or just planning
+          ahead — here's every way to reach the Evara team.
+        </p>
+      </div>
+
+      <div class="contact-info__grid">
+
+        <div class="contact-card" data-animate="fade-up">
+          <span class="contact-card__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.3 7-11.5A7 7 0 0 0 5 9.5C5 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.3"/></svg>
+          </span>
+          <h3 class="contact-card__title">Address</h3>
+          <p class="contact-card__text">Near Kaup Beach, Kaup,<br />Udupi, Karnataka</p>
+        </div>
+
+        <div class="contact-card" data-animate="fade-up">
+          <span class="contact-card__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.7a2 2 0 0 1-.4 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.5 2.7.6a2 2 0 0 1 1.9 2.2z"/></svg>
+          </span>
+          <h3 class="contact-card__title">Phone</h3>
+          <p class="contact-card__text"><a href="tel:+919035430365">+91 90354 30365</a></p>
+        </div>
+
+        <div class="contact-card" data-animate="fade-up">
+          <span class="contact-card__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="M2.5 6.5l9.5 7 9.5-7"/></svg>
+          </span>
+          <h3 class="contact-card__title">Email</h3>
+          <p class="contact-card__text"><a href="mailto:evara@gmail.com">evara@gmail.com</a></p>
+        </div>
+
+        <div class="contact-card" data-animate="fade-up">
+          <span class="contact-card__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg>
+          </span>
+          <h3 class="contact-card__title">Hours</h3>
+          <p class="contact-card__text">Reception open 24&times;7<br />Every day of the year</p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =========================================================
+         CONTACT FORM + SIDE PANEL SECTION
+    ========================================================== -->
+    <section class="contact-main" id="contact-form">
+      <div class="contact-main__container">
+
+        <div class="contact-form-wrap" data-animate="slide-left">
+          <h3 class="contact-form-wrap__heading">Send Us a Message</h3>
+          <p class="contact-form-wrap__subtitle">
+            Fill in the details below and our team will get back to you within 24 hours.
+          </p>
+
+          <form action="#" method="POST" id="contactForm">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="fullName">Full Name</label>
+                <input type="text" id="fullName" name="fullName" placeholder="Your name" required />
+              </div>
+              <div class="form-group">
+                <label for="phone">Phone Number</label>
+                <input type="tel" id="phone" name="phone" placeholder="+91 00000 00000" required />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" name="email" placeholder="you@example.com" required />
+              </div>
+              <div class="form-group">
+                <label for="subject">Subject</label>
+                <select id="subject" name="subject">
+                  <option value="Booking Enquiry">Booking Enquiry</option>
+                  <option value="Room Availability">Room Availability</option>
+                  <option value="Event / Group Stay">Event / Group Stay</option>
+                  <option value="General Question">General Question</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" placeholder="Tell us how we can help..." required></textarea>
+            </div>
+
+            <button type="submit" class="btn btn--primary btn--full">Send Message</button>
+          </form>
+        </div>
+
+        <div class="contact-side" data-animate="slide-right">
+          <div class="contact-side__image">
+            <img src="IMAGES/Ligh_Evara.png" alt="Evara Beach Resort reception" style="width:100%;height:100%;object-fit:cover;">
+          </div>
+          <div class="contact-side__panel">
+            <h4 class="contact-side__panel-title">Reception Hours</h4>
+            <ul class="contact-side__hours">
+              <li><span>Check-in</span><span>1:00 PM onward</span></li>
+              <li><span>Check-out</span><span>11:00 AM</span></li>
+              <li><span>Front Desk</span><span>Open 24&times;7</span></li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =========================================================
+         GOOGLE MAP SECTION
+    ========================================================== -->
+    <section class="map-section" id="map">
+      <div class="map-section__header" data-animate="fade-up">
+        <span class="section-label">Find Us</span>
+        <h2 class="map-section__heading">Near Kaup Beach, Udupi</h2>
+      </div>
+      <div class="map-section__frame" data-animate="fade-up">
+        <iframe
+          src="https://www.google.com/maps?q=6PGP%2B6QV+Kapu,+Karnataka&output=embed"
+          allowfullscreen=""
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          title="Evara Beach Resort location map">
+        </iframe>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================
+       FOOTER — identical markup to about.html
+  ========================================================== -->
+  <footer class="footer">
+    <div class="footer__container">
+
+      <div class="footer__col footer__col--brand">
+        <a href="index.html#hero" class="footer__logo">
+          <img src="IMAGES/finallogo.png" alt="Evara logo" class="footer__logo-mark">
+          <span class="footer__logo-text">Evara <span>Beach Resort</span></span>
+        </a>
+
+        <p class="footer__desc">
+          A private coastal escape near Kaup Beach, crafted for guests
+          who value calm, comfort, and quiet luxury.
+        </p>
+
+        <div class="footer__socials">
+          <a href="https://wa.me/7349130365" class="footer__social-icon" target="_blank" rel="noopener noreferrer" aria-label="Chat with us on WhatsApp">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M17.5 14.4c-.3-.1-1.6-.8-1.9-.9-.3-.1-.4-.1-.6.1-.2.3-.7.9-.8 1-.2.2-.3.2-.5.1-.3-.1-1.1-.4-2.1-1.3-.8-.7-1.3-1.6-1.5-1.8-.2-.3 0-.4.1-.6.1-.1.3-.3.4-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5-.1-.1-.6-1.4-.8-1.9-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s1 2.6 1.1 2.7c.1.2 2 3 4.8 4.2.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.5-.1 1.6-.7 1.9-1.3.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/>
+              <path d="M12 2C6.5 2 2 6.5 2 12c0 1.9.5 3.6 1.5 5.2L2 22l4.9-1.3c1.5.8 3.2 1.3 5.1 1.3 5.5 0 10-4.5 10-10S17.5 2 12 2zm0 18.2c-1.7 0-3.3-.5-4.7-1.3l-.3-.2-3.5 1 1-3.4-.2-.4C3.5 14.6 3 13.3 3 12c0-4.9 4.1-9 9-9s9 4.1 9 9-4.1 9-9 9z"/>
+            </svg>
+          </a>
+
+          <a href="https://instagram.com/shoreindia" class="footer__social-icon" target="_blank" rel="noopener noreferrer" aria-label="Follow us on Instagram">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="5"/>
+              <circle cx="12" cy="12" r="4.2"/>
+              <circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="footer__col footer__col--links">
+        <h4 class="footer__col-title">Quick Links</h4>
+        <ul class="footer__links">
+          <li><a href="index.html#hero">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="dbalcony.html">Rooms</a></li>
+          <li><a href="nearby.html">Nearby Experience</a></li>
+          <li><a href="heritage.html">Heritage</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="footer__col footer__col--contact">
+        <h4 class="footer__col-title">Contact Us</h4>
+        <ul class="footer__contact">
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.7a2 2 0 0 1-.4 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.5 2.7.6a2 2 0 0 1 1.9 2.2z"/>
+            </svg>
+            <a href="tel:+917349130365">+91 7349130365</a>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <rect x="2.5" y="4.5" width="19" height="15" rx="2"/>
+              <path d="M2.5 6.5l9.5 7 9.5-7"/>
+            </svg>
+            <a href="mailto:evara@gmail.com">evara@gmail.com</a>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <path d="M12 21s7-6.3 7-11.5A7 7 0 0 0 5 9.5C5 14.7 12 21 12 21z"/>
+              <circle cx="12" cy="9.5" r="2.3"/>
+            </svg>
+            <span>Near Kaup Beach, Kaup, Udupi, Karnataka</span>
+          </li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="footer__bottom">
+      <p>&copy; <span id="footerYear"></span> Evara Beach Resort. All rights reserved.</p>
+    </div>
+  </footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+
+  /* ---------- STICKY HEADER ON SCROLL ---------- */
+  const header = document.getElementById('header');
+  const SCROLL_THRESHOLD = 80;
+  function toggleHeader() {
+    if (window.scrollY > SCROLL_THRESHOLD) header.classList.add('header--scrolled');
+    else header.classList.remove('header--scrolled');
+  }
+  toggleHeader();
+  window.addEventListener('scroll', toggleHeader, { passive: true });
+
+  /* ---------- MOBILE NAV TOGGLE ---------- */
+  const navToggle = document.getElementById('navToggle');
+  const nav = document.getElementById('nav');
+
+  function openNav() {
+    nav.classList.add('nav--open');
+    navToggle.classList.add('nav-toggle--active');
+    navToggle.setAttribute('aria-expanded', 'true');
+  }
+  function closeNav() {
+    nav.classList.remove('nav--open');
+    navToggle.classList.remove('nav-toggle--active');
+    navToggle.setAttribute('aria-expanded', 'false');
+    closeAllDropdowns();
+  }
+  navToggle.addEventListener('click', (e) => {
+    e.stopPropagation();
+    nav.classList.contains('nav--open') ? closeNav() : openNav();
+  });
+
+  /* ---------- NAV DROPDOWNS ---------- */
+  const dropdownItems = document.querySelectorAll('.nav__item--dropdown');
+  function closeAllDropdowns(except) {
+    dropdownItems.forEach((item) => { if (item !== except) item.classList.remove('nav__item--open'); });
+  }
+  dropdownItems.forEach((item) => {
+    const parentLink = item.querySelector('.nav__link--dropdown');
+    parentLink.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      const isOpen = item.classList.contains('nav__item--open');
+      closeAllDropdowns(item);
+      item.classList.toggle('nav__item--open', !isOpen);
+    });
+  });
+  document.addEventListener('click', (e) => { if (!nav.contains(e.target)) closeAllDropdowns(); });
+
+  nav.querySelectorAll('.nav__link:not(.nav__link--dropdown)').forEach((link) => link.addEventListener('click', closeNav));
+  nav.querySelectorAll('.nav__dropdown-link').forEach((link) => link.addEventListener('click', closeNav));
+  document.addEventListener('click', (e) => {
+    const isMenuOpen = nav.classList.contains('nav--open');
+    const clickedInsideNav = nav.contains(e.target);
+    if (isMenuOpen && !clickedInsideNav) closeNav();
+  });
+
+  /* ---------- SCROLL REVEAL ---------- */
+  const animatedTargets = document.querySelectorAll('[data-animate]');
+  const revealObserver = new IntersectionObserver((entries, observer) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.2 });
+  animatedTargets.forEach((target) => revealObserver.observe(target));
+
+  /* ---------- CONTACT FORM SUBMIT ---------- */
+  const contactForm = document.getElementById('contactForm');
+  if (contactForm) {
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      alert('Thank you! Your message has been received. Our team will get back to you shortly.');
+      contactForm.reset();
+    });
+  }
+
+  /* ---------- FOOTER YEAR ---------- */
+  const yearEl = document.getElementById('footerYear');
+  if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+});
+</script>
+
+</body>
+</html>

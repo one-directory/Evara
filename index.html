@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Evara Beach Resort | Luxury Coastal Escape</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="Style.css?v=7" />
+</head>
+<body>
+
+  <!-- =========================================================
+       HEADER
+       Visible immediately, transparent over the hero.
+       Becomes sticky + cream background after ~80px scroll
+       (class "header--scrolled" toggled in script.js).
+       This header is shared across all future sections.
+  ========================================================== -->
+  <header class="header" id="header">
+    <div class="header__container">
+      <!-- Logo: custom logo image + wordmark -->
+      <a href="#hero" class="logo">
+        <img src="IMAGES/finallogo.png" alt="Evara logo" class="logo__mark" />
+        <span class="logo__text"> <span></span></span>
+      </a>
+      <!-- Note: only Home / About are wired to real sections today.
+           Rooms / Nearby Experience / Contact stay as "#" placeholders
+           until those sections are built — this is a single landing
+           page (no multi-page routing), so links just jump within it. -->
+      <div class="header__actions">
+        <nav class="nav" id="nav">
+          <ul class="nav__list">
+            <li><a href="#hero" class="nav__link">Home</a></li>
+            <li><a href="about.html" class="nav__link">About</a></li>
+
+            <!-- Rooms — now a dropdown. Page content for each
+                 room link will be wired up later; hrefs stay "#"
+                 as placeholders for now. -->
+            <li class="nav__item nav__item--dropdown">
+              <a href="#" class="nav__link nav__link--dropdown">Rooms</a>
+              <ul class="nav__dropdown">
+                <li><a href="dbalcony.html" class="nav__dropdown-link">Double Room with Balcony</a></li>
+                <li><a href="deluxe.html" class="nav__dropdown-link">Double Room with Sea View</a></li>
+                <li><a href="suite.html" class="nav__dropdown-link">Suite with Sea View</a></li>
+              </ul>
+            </li>
+
+            <!-- Nearby Experience — now a dropdown. Page content
+                 for each link will be wired up later. -->
+            <li class="nav__item nav__item--dropdown">
+              <a href="#" class="nav__link nav__link--dropdown">Nearby Experience</a>
+              <ul class="nav__dropdown">
+                <li><a href="nearby.html" class="nav__dropdown-link">Nearby Places</a></li>
+                <li><a href="heritage.html" class="nav__dropdown-link">Heritage</a></li>
+              </ul>
+            </li>
+
+            <li><a href="contact.html" class="nav__link">Contact</a></li>
+          </ul>
+        </nav>
+
+        <!-- Book Now CTA — visible in the header ribbon on ALL screen
+             sizes (mobile, tablet, desktop), including the transparent
+             hero state, so it matches the other pages. -->
+        <a href="booknow.html" class="btn btn--primary btn--book">Book Now</a>
+
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- =========================================================
+         HERO SECTION
+    ========================================================== -->
+    <section class="hero" id="hero">
+      <!-- Background image (swap the src below to replace it later) -->
+      <img
+        class="hero__bg"
+        src="IMAGES/Evara1 (2).png"
+        alt="Evara Beach Resort private shoreline at sunset"
+      />
+      <div class="hero__overlay"></div>
+
+      <div class="hero__content">
+        <h1 class="hero__heading">Unwind in Timeless<br />Coastal Luxury</h1>
+        <p class="hero__subtitle">
+          Evara Beach Resort offers a private escape where refined comfort
+          meets the natural rhythm of the sea.
+        </p>
+        <a href="#rooms" class="btn btn--primary">Explore Rooms</a>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         ABOUT SECTION
+    ========================================================== -->
+    <section class="about" id="about">
+      <div class="about__container">
+
+        <div class="about__images" data-animate="slide-left">
+          <img
+            src="IMAGES/E_about.png"
+            alt="Evara Beach Resort main view"
+            class="about__image about__image--main"
+            loading="lazy"
+          />
+          <img
+            src="IMAGES/Ligh_Evara.png"
+            alt="Evara Beach Resort poolside detail"
+            class="about__image about__image--small"
+            loading="lazy"
+          />
+        </div>
+
+        <div class="about__text" data-animate="slide-right">
+          <span class="about__label">About Evara</span>
+          <h2 class="about__heading">A Retreat Built Around Stillness</h2>
+          <p class="about__desc">
+            Set along a quiet stretch of coastline, Evara Beach Resort was
+            created for travelers who value calm over spectacle. Every
+            suite, pathway, and gathering space is designed to bring you
+            closer to the sea.
+          </p>
+          <p class="about__desc">
+            From sunrise views over the water to personalized evening
+            rituals, our team curates each stay around genuine hospitality
+            and quiet, considered luxury.
+          </p>
+          <a href="#rooms" class="btn btn--outline">Learn More</a>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- room sections (Rooms, Gallery, etc.) start here -->
+
+   
+<section class="rooms" id="rooms">
+  <div class="rooms__header" data-animate="fade-up">
+    <span class="about__label">Our Rooms</span>
+    <h2 class="rooms__heading">Stay in Refined Comfort</h2>
+    <p class="rooms__subtitle">
+      Each room at Evara is designed with the same quiet luxury —
+      choose the setting that suits your escape.
+    </p>
+  </div>
+
+  <div class="rooms__grid">
+
+    <!-- Room 1 -->
+    <article class="room-card" data-animate="fade-up">
+      <div class="room-card__image-wrap">
+        <img
+          src="IMAGES/bed_1.png"
+          alt="Deluxe Room with Balcony"
+          class="room-card__image"
+          loading="lazy"
+        />
+        <span class="room-card__tag">Most Popular</span>
+      </div>
+      <div class="room-card__body">
+        <h3 class="room-card__title">Deluxe Room with Balcony</h3>
+        <p class="room-card__desc">
+          A spacious room opening onto a private balcony with
+          uninterrupted sea views.
+        </p>
+
+        <ul class="room-card__amenities">
+          <li><span class="amenity-icon">&#9729;</span> Private Balcony</li>
+          <li><span class="amenity-icon">&#9992;</span> Free WiFi</li>
+          <li><span class="amenity-icon">&#10052;</span> Sea View</li>
+          <li><span class="amenity-icon">&#9832;</span> King Bed</li>
+        </ul>
+
+        <div class="room-card__footer">
+          <span class="room-card__price">₹6999<span>/night</span></span>
+          <a href="dbalcony.html" class="btn btn--primary btn--sm">View Details</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- Room 2 -->
+    <article class="room-card" data-animate="fade-up">
+      <div class="room-card__image-wrap">
+        <img
+          src="IMAGES/bed_2.png"
+          alt="Deluxe Room"
+          class="room-card__image"
+          loading="lazy"
+        />
+      </div>
+      <div class="room-card__body">
+        <h3 class="room-card__title">Deluxe Room</h3>
+        <p class="room-card__desc">
+          Elegant interiors with garden views, designed for calm and
+          comfortable stays.
+        </p>
+
+        <ul class="room-card__amenities">
+          <li><span class="amenity-icon">&#127795;</span> Garden View</li>
+          <li><span class="amenity-icon">&#9992;</span> Free WiFi</li>
+          <li><span class="amenity-icon">&#10052;</span> Air Conditioning</li>
+          <li><span class="amenity-icon">&#9832;</span> Queen Bed</li>
+        </ul>
+
+        <div class="room-card__footer">
+          <span class="room-card__price">₹6149<span>/night</span></span>
+          <a href="deluxe.html" class="btn btn--primary btn--sm">View Details</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- Room 3 -->
+    <article class="room-card" data-animate="fade-up">
+      <div class="room-card__image-wrap">
+        <img
+          src="IMAGES/bed_3.png"
+          alt="Suite Room"
+          class="room-card__image"
+          loading="lazy"
+        />
+        <span class="room-card__tag">Luxury</span>
+      </div>
+      <div class="room-card__body">
+        <h3 class="room-card__title">Suite Room</h3>
+        <p class="room-card__desc">
+          An expansive suite with a separate living area, crafted for
+          guests who want extra space and privacy.
+        </p>
+
+        <ul class="room-card__amenities">
+          <li><span class="amenity-icon">&#9729;</span> Living Area</li>
+          <li><span class="amenity-icon">&#9992;</span> Free WiFi</li>
+          <li><span class="amenity-icon">&#127795;</span> Garden View</li>
+          <li><span class="amenity-icon">&#9832;</span> Private Balcony</li>
+        </ul>
+
+        <div class="room-card__footer">
+          <span class="room-card__price">₹8599<span>/night</span></span>
+          <a href="suite.html" class="btn btn--primary btn--sm">View Details</a>
+        </div>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+  </main>
+
+
+
+
+  <!-- =========================================================
+     AMENITIES SECTION
+========================================================== -->
+<section class="amenities" id="amenities">
+  <div class="amenities__header" data-animate="fade-up">
+    <span class="about__label">Resort Amenities</span>
+    <h2 class="amenities__heading">Everything You Need, Nothing You Don't</h2>
+    <p class="amenities__subtitle">
+      Thoughtful comforts and premium services woven into every corner
+      of your stay at Evara.
+    </p>
+  </div>
+
+  <div class="amenities__grid">
+
+    <div class="amenity-card" data-animate="fade-up">
+      <div class="amenity-card__icon-wrap">
+        <svg viewBox="0 0 24 24" class="amenity-card__icon" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2v20M4.5 6.5l15 11M19.5 6.5l-15 11M12 8l-2.5-2.5M12 8l2.5-2.5M12 16l-2.5 2.5M12 16l2.5 2.5"/>
+        </svg>
+      </div>
+      <h3 class="amenity-card__title">Air Conditioning</h3>
+      <p class="amenity-card__desc">Air-Conditioned Rooms for a Comfortable Stay.</p>
+    </div>
+
+    <div class="amenity-card" data-animate="fade-up">
+      <div class="amenity-card__icon-wrap">
+        <svg viewBox="0 0 24 24" class="amenity-card__icon" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M2 17c1.5 1.5 3 1.5 4.5 0s3-1.5 4.5 0 3 1.5 4.5 0 3-1.5 4.5 0"/>
+          <path d="M2 12c1.5 1.5 3 1.5 4.5 0s3-1.5 4.5 0 3 1.5 4.5 0 3-1.5 4.5 0"/>
+          <path d="M12 3v6"/>
+        </svg>
+      </div>
+      <h3 class="amenity-card__title">Beachfront Access</h3>
+      <p class="amenity-card__desc">Step straight onto the sand from a private shoreline path.</p>
+    </div>
+
+    <div class="amenity-card" data-animate="fade-up">
+      <div class="amenity-card__icon-wrap">
+        <svg viewBox="0 0 24 24" class="amenity-card__icon" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2c3 4 6 7.5 6 11.5A6 6 0 0 1 6 13.5C6 9.5 9 6 12 2z"/>
+        </svg>
+      </div>
+      <h3 class="amenity-card__title">Hot Water</h3>
+      <p class="amenity-card__desc">24-hour hot water supply across every suite and bath.</p>
+    </div>
+
+    <div class="amenity-card" data-animate="fade-up">
+      <div class="amenity-card__icon-wrap">
+        <svg viewBox="0 0 24 24" class="amenity-card__icon" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2l8 3v6c0 5-3.5 8.5-8 11-4.5-2.5-8-6-8-11V5l8-3z"/>
+          <path d="M9 12l2 2 4-4"/>
+        </svg>
+      </div>
+      <h3 class="amenity-card__title">24/7 Security</h3>
+      <p class="amenity-card__desc">Round-the-clock surveillance and on-site staff for peace of mind.</p>
+    </div>
+
+    <div class="amenity-card" data-animate="fade-up">
+      <div class="amenity-card__icon-wrap">
+        <svg viewBox="0 0 24 24" class="amenity-card__icon" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 16V9a2 2 0 0 1 2-2h10l4 4v5"/>
+          <path d="M3 16h16"/>
+          <circle cx="7" cy="18" r="1.6"/>
+          <circle cx="16" cy="18" r="1.6"/>
+        </svg>
+      </div>
+      <h3 class="amenity-card__title">Shuttle Service</h3>
+      <p class="amenity-card__desc">Airport & Railway Station Pick-up and Drop Service Available.</p>
+    </div>
+
+    <div class="amenity-card" data-animate="fade-up">
+      <div class="amenity-card__icon-wrap">
+        <svg viewBox="0 0 24 24" class="amenity-card__icon" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="4" y="3" width="16" height="18" rx="2"/>
+          <path d="M9.5 7.5h2.2a2.3 2.3 0 0 1 0 4.6H9.5V7.5zM9.5 12.1v4"/>
+        </svg>
+      </div>
+      <h3 class="amenity-card__title">Free Parking</h3>
+      <p class="amenity-card__desc">Secure, on-site parking available for all resident guests.</p>
+    </div>
+
+    <div class="amenity-card" data-animate="fade-up">
+      <div class="amenity-card__icon-wrap">
+        <svg viewBox="0 0 24 24" class="amenity-card__icon" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M2 8.5a15 15 0 0 1 20 0"/>
+          <path d="M5.5 12a10 10 0 0 1 13 0"/>
+          <path d="M9 15.5a5 5 0 0 1 6 0"/>
+          <circle cx="12" cy="19" r="1.2" fill="currentColor" stroke="none"/>
+        </svg>
+      </div>
+      <h3 class="amenity-card__title">High-Speed WiFi</h3>
+      <p class="amenity-card__desc">Complimentary fibre WiFi across rooms and common spaces.</p>
+    </div>
+
+    <div class="amenity-card" data-animate="fade-up">
+      <div class="amenity-card__icon-wrap">
+        <svg viewBox="0 0 24 24" class="amenity-card__icon" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M2 19v-6a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v6"/>
+          <path d="M2 19v2"/>
+          <path d="M22 19v2"/>
+          <path d="M4 11V7a2 2 0 0 1 2-2h5v6"/>
+          <circle cx="7.5" cy="8" r="1.2"/>
+          <path d="M2 15h20"/>
+        </svg>
+      </div>
+      <h3 class="amenity-card__title">Luxury Bedding</h3>
+      <p class="amenity-card__desc">Plush king-size beds with premium linens for restful nights.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- =========================================================
+     NEARBY PLACES SECTION
+========================================================== -->
+<section class="nearby" id="nearby-places">
+  <div class="nearby__header" data-animate="fade-up">
+    <span class="about__label">Nearby Places</span>
+    <h2 class="nearby__heading">Explore the Soul of Udupi</h2>
+    <p class="nearby__subtitle">
+      Step beyond the resort and discover the temples, shores, and
+      landmarks that make this coastline unforgettable.
+    </p>
+  </div>
+
+  <div class="nearby__grid">
+
+    <!-- Card 1 -->
+    <div class="flip-card" data-animate="fade-up">
+      <div class="flip-card__inner">
+        <div class="flip-card__front">
+          <img src="IMAGES/krishna_nearby.png" alt="Udupi Krishna Mattha" class="flip-card__image" loading="lazy" />
+          <div class="flip-card__front-overlay"></div>
+          <h3 class="flip-card__front-title">Udupi Krishna Mattha</h3>
+        </div>
+        <div class="flip-card__back">
+          <h3 class="flip-card__back-title">Udupi Krishna Mattha</h3>
+          <p class="flip-card__back-desc">
+            A centuries-old temple dedicated to Lord Krishna, famed for
+            its Paryaya festival and the iconic nine-holed window darshan.
+          </p>
+          <a href="nearby.html#krishna matha" class="btn btn--explore">Explore</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="flip-card" data-animate="fade-up">
+      <div class="flip-card__inner">
+        <div class="flip-card__front">
+           <img src="IMAGES/malpe_nearby.png" alt="malpe_nearby" class="flip-card__image" loading="lazy" />
+          <div class="flip-card__front-overlay"></div>
+          <h3 class="flip-card__front-title">Malpe Beach</h3>
+        </div>
+        <div class="flip-card__back">
+          <h3 class="flip-card__back-title">Malpe Beach</h3>
+          <p class="flip-card__back-desc">
+            A golden shoreline lined with palms, known for its sunset
+            views and as the gateway to St. Mary's Island by boat.
+          </p>
+          <a href="nearby.html#malpe beach" class="btn btn--explore">Explore</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="flip-card" data-animate="fade-up">
+      <div class="flip-card__inner">
+        <div class="flip-card__front">
+          <img src="IMAGES/koragajja_nearby" alt="Koragajja Temple" class="flip-card__image" loading="lazy" />
+          <div class="flip-card__front-overlay"></div>
+          <h3 class="flip-card__front-title">Koragajja Temple</h3>
+        </div>
+        <div class="flip-card__back">
+          <h3 class="flip-card__back-title">Koragajja Temple</h3>
+          <p class="flip-card__back-desc">
+            A revered local shrine honoring the folk deity Koragajja,
+            rich in coastal Karnataka's living ritual traditions.
+          </p>
+          <a href="nearby.html#koragajja Temple" class="btn btn--explore">Explore</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 4 -->
+    <div class="flip-card" data-animate="fade-up">
+      <div class="flip-card__inner">
+        <div class="flip-card__front">
+          <img src="IMAGES/St.marry.png" alt="St. Mary's Island" class="flip-card__image" loading="lazy" />
+          <div class="flip-card__front-overlay"></div>
+          <h3 class="flip-card__front-title">St. Mary's Island</h3>
+        </div>
+        <div class="flip-card__back">
+          <h3 class="flip-card__back-title">St. Mary's Island</h3>
+          <p class="flip-card__back-desc">
+            Famous for its dramatic hexagonal basalt rock formations,
+            reachable by a short and scenic boat ride from Malpe.
+          </p>
+          <a href="nearby.html#St.Marry" class="btn btn--explore">Explore</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 5 -->
+    <div class="flip-card" data-animate="fade-up">
+      <div class="flip-card__inner">
+        <div class="flip-card__front">
+          <img src="IMAGES/light_nearby.png" alt="Kaup Lighthouse" class="flip-card__image" loading="lazy" />
+          <div class="flip-card__front-overlay"></div>
+          <h3 class="flip-card__front-title">Kaup Lighthouse</h3>
+        </div>
+        <div class="flip-card__back">
+          <h3 class="flip-card__back-title">Kaup Lighthouse</h3>
+          <p class="flip-card__back-desc">
+            A striking red-and-white lighthouse offering panoramic
+            coastal views, especially magical at sunset.
+          </p>
+          <a href="nearby.html#Kaup" class="btn btn--explore">Explore</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 6 -->
+    <div class="flip-card" data-animate="fade-up">
+      <div class="flip-card__inner">
+        <div class="flip-card__front">
+          <img src="IMAGES/marvnte_nearby" alt="marvnte_nearby" class="flip-card__image" loading="lazy" />
+          <div class="flip-card__front-overlay"></div>
+          <h3 class="flip-card__front-title">Marvanthe Beach</h3>
+        </div>
+        <div class="flip-card__back">
+          <h3 class="flip-card__back-title">Marvanthe Beach</h3>
+          <p class="flip-card__back-desc">
+            A breathtaking stretch where the Arabian Sea meets the
+            Souparnika river, framed by the Western Ghats.
+          </p>
+          <a href="nearby.html#Maravanthe" class="btn btn--explore">Explore</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- =========================================================
+     TESTIMONIALS / FEEDBACK SECTION
+========================================================== -->
+<section class="testimonials" id="testimonials">
+  <div class="testimonials__header" data-animate="fade-up">
+    <span class="about__label">Guest Feedback</span>
+    <h2 class="testimonials__heading">Stories From Our Guests</h2>
+    <p class="testimonials__subtitle">
+      Real words from travelers who found their stillness at Evara.
+    </p>
+  </div>
+
+  <div class="testimonials__carousel" id="testimonialsCarousel">
+    <div class="testimonials__track" id="testimonialsTrack">
+
+      <!-- Card 1 -->
+      <article class="testimonial-card">
+        <span class="testimonial-card__quote-mark">&#8220;</span>
+        <img src="https://i.pravatar.cc/150?img=32" alt="Ananya Rao" class="testimonial-card__avatar" loading="lazy" />
+        <div class="testimonial-card__stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p class="testimonial-card__text">
+          Waking up to the sound of waves and stepping straight onto the
+          beach was pure magic. The staff anticipated things before we
+          even asked. Easily the calmest stay we've had.
+        </p>
+        <h4 class="testimonial-card__name">Ananya Rao</h4>
+        <span class="testimonial-card__role">Bengaluru, India</span>
+      </article>
+
+      <!-- Card 2 -->
+      <article class="testimonial-card">
+        <span class="testimonial-card__quote-mark">&#8220;</span>
+        <img src="https://i.pravatar.cc/150?img=12" alt="Rohan Mehta" class="testimonial-card__avatar" loading="lazy" />
+        <div class="testimonial-card__stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p class="testimonial-card__text">
+          The Suite Room's private balcony overlooking the sea was worth
+          every rupee. Evenings there felt like something out of a
+          postcard. We're already planning our next visit.
+        </p>
+        <h4 class="testimonial-card__name">Rohan Mehta</h4>
+        <span class="testimonial-card__role">Mumbai, India</span>
+      </article>
+
+      <!-- Card 3 -->
+      <article class="testimonial-card">
+        <span class="testimonial-card__quote-mark">&#8220;</span>
+        <img src="https://i.pravatar.cc/150?img=47" alt="Sarah kumar" class="testimonial-card__avatar" loading="lazy" />
+        <div class="testimonial-card__stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p class="testimonial-card__text">
+          The shuttle service made getting to St. Mary's Island effortless,
+          and the resort itself felt like a private sanctuary. Quiet,
+          elegant, and genuinely warm hospitality throughout.
+        </p>
+        <h4 class="testimonial-card__name">Sarah Kumar</h4>
+        <span class="testimonial-card__role">Sirsi, Uttarakannada</span>
+      </article>
+
+      <!-- Card 4 -->
+      <article class="testimonial-card">
+        <span class="testimonial-card__quote-mark">&#8220;</span>
+        <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Vikram Nair" class="testimonial-card__avatar" loading="lazy" />
+        <div class="testimonial-card__stars">&#9733;&#9733;&#9733;&#9733;&#9734;</div>
+        <p class="testimonial-card__text">
+          Booked the Deluxe Room with Balcony for a quick weekend escape
+          and it exceeded expectations. Spotless rooms, great security,
+          and the pool area at sunset is unbeatable.
+        </p>
+        <h4 class="testimonial-card__name">Vikram Nair</h4>
+        <span class="testimonial-card__role">Chennai, India</span>
+      </article>
+
+      <!-- Card 5 -->
+      <article class="testimonial-card">
+        <span class="testimonial-card__quote-mark">&#8220;</span>
+        <img src="https://i.pravatar.cc/150?img=5" alt="Priya Shetty" class="testimonial-card__avatar" loading="lazy" />
+        <div class="testimonial-card__stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p class="testimonial-card__text">
+          Visiting Udupi Krishna Mattha and Kaup Lighthouse was made so
+          easy with the resort's recommendations. Came back each evening
+          to hot water, cool rooms, and total peace and quiet.
+        </p>
+        <h4 class="testimonial-card__name">Priya Shetty</h4>
+        <span class="testimonial-card__role">Hyderabad, India</span>
+      </article>
+
+      <!-- Card 6 -->
+      <article class="testimonial-card">
+        <span class="testimonial-card__quote-mark">&#8220;</span>
+        <img src="https://i.pravatar.cc/150?img=68" alt="James Carter" class="testimonial-card__avatar" loading="lazy" />
+        <div class="testimonial-card__stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p class="testimonial-card__text">
+          From check-in to check-out, everything felt considered. The
+          coastline views from the Suite Room and the resort's calm pace
+          made this the highlight of our India trip.
+        </p>
+        <h4 class="testimonial-card__name">Suaraj M</h4>
+        <span class="testimonial-card__role">Malpe, Udupi</span>
+      </article>
+
+    </div>
+
+    <!-- Dots indicator -->
+    <div class="testimonials__dots" id="testimonialsDots"></div>
+  </div>
+</section>
+
+<!-- =========================================================
+     CONTACT SECTION
+========================================================== -->
+<section class="contact" id="contact">
+  <div class="contact__container">
+
+    <div class="contact__text" data-animate="slide-left">
+      <span class="about__label">Get In Touch</span>
+      <h2 class="contact__heading">Plan Your Stay With Us</h2>
+      <p class="contact__desc">
+        Have a question about rooms, rates, or nearby experiences?
+        Our team is just a message away and happy to help you plan
+        every detail of your stay at Evara.
+      </p>
+      <p class="contact__desc">
+        Reach out directly on WhatsApp for the fastest response, any
+        day of the week.
+      </p>
+
+      <a href="https://wa.me/919035430365?text=Hello%20Evara%20Beach%20Resort,%20I%20would%20like%20to%20book%20a%20room." class="whatsapp-btn" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" class="whatsapp-btn__icon" aria-hidden="true">
+          <path d="M17.5 14.4c-.3-.1-1.6-.8-1.9-.9-.3-.1-.4-.1-.6.1-.2.3-.7.9-.8 1-.2.2-.3.2-.5.1-.3-.1-1.1-.4-2.1-1.3-.8-.7-1.3-1.6-1.5-1.8-.2-.3 0-.4.1-.6.1-.1.3-.3.4-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5-.1-.1-.6-1.4-.8-1.9-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s1 2.6 1.1 2.7c.1.2 2 3 4.8 4.2.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.5-.1 1.6-.7 1.9-1.3.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"></path>
+          <path d="M12 2C6.5 2 2 6.5 2 12c0 1.9.5 3.6 1.5 5.2L2 22l4.9-1.3c1.5.8 3.2 1.3 5.1 1.3 5.5 0 10-4.5 10-10S17.5 2 12 2zm0 18.2c-1.7 0-3.3-.5-4.7-1.3l-.3-.2-3.5 1 1-3.4-.2-.4C3.5 14.6 3 13.3 3 12c0-4.9 4.1-9 9-9s9 4.1 9 9-4.1 9-9 9z"></path>
+        </svg>
+        <span>Chat on WhatsApp</span>
+      </a>
+    </div>
+
+    <div class="contact__map" data-animate="slide-right">
+  <iframe 
+    class="contact__map-frame" 
+    src="https://www.google.com/maps?q=6PGP%2B6QV+Kapu,+Karnataka&output=embed" 
+    width="100%" 
+    height="100%" 
+    style="border:0;" 
+    allowfullscreen="" 
+    loading="lazy" 
+    referrerpolicy="no-referrer-when-downgrade" 
+    title="Evara Beach Resort location on Google Maps">
+  </iframe>
+</div>
+
+  </div>
+</section>
+
+</main>
+
+  <!-- =========================================================
+       FOOTER
+  ========================================================== -->
+  <footer class="footer">
+    <div class="footer__container">
+
+      <!-- Column 1: Logo + name + description + social icons -->
+      <div class="footer__col footer__col--brand">
+        <a href="index.html#hero" class="footer__logo">
+  <img src="IMAGES/finallogo.png" alt="Evara logo" class="footer__logo-mark">
+  <span class="footer__logo-text">Evara <span>Beach Resort</span></span>
+</a>
+
+        <p class="footer__desc">
+          A private coastal escape near Kaup Beach, crafted for guests
+          who value calm, comfort, and quiet luxury.
+        </p>
+
+        <div class="footer__socials">
+          <a href="https://wa.me/7349130365" class="footer__social-icon" target="_blank" rel="noopener noreferrer" aria-label="Chat with us on WhatsApp">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M17.5 14.4c-.3-.1-1.6-.8-1.9-.9-.3-.1-.4-.1-.6.1-.2.3-.7.9-.8 1-.2.2-.3.2-.5.1-.3-.1-1.1-.4-2.1-1.3-.8-.7-1.3-1.6-1.5-1.8-.2-.3 0-.4.1-.6.1-.1.3-.3.4-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5-.1-.1-.6-1.4-.8-1.9-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s1 2.6 1.1 2.7c.1.2 2 3 4.8 4.2.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.5-.1 1.6-.7 1.9-1.3.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/>
+              <path d="M12 2C6.5 2 2 6.5 2 12c0 1.9.5 3.6 1.5 5.2L2 22l4.9-1.3c1.5.8 3.2 1.3 5.1 1.3 5.5 0 10-4.5 10-10S17.5 2 12 2zm0 18.2c-1.7 0-3.3-.5-4.7-1.3l-.3-.2-3.5 1 1-3.4-.2-.4C3.5 14.6 3 13.3 3 12c0-4.9 4.1-9 9-9s9 4.1 9 9-4.1 9-9 9z"/>
+            </svg>
+          </a>
+
+          <a href="https://instagram.com/shoreindia" class="footer__social-icon" target="_blank" rel="noopener noreferrer" aria-label="Follow us on Instagram">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="5"/>
+              <circle cx="12" cy="12" r="4.2"/>
+              <circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Column 2: Quick links -->
+      <div class="footer__col footer__col--links">
+        <h4 class="footer__col-title">Quick Links</h4>
+        <ul class="footer__links">
+          <li><a href="#hero">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="dbalcony.html">Rooms</a></li>
+          <li><a href="nearby.html">Nearby Experience</a></li>
+          <li><a href="heritage.html">Heritage</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+
+      <!-- Column 3: Contact info -->
+      <div class="footer__col footer__col--contact">
+        <h4 class="footer__col-title">Contact Us</h4>
+        <ul class="footer__contact">
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.7a2 2 0 0 1-.4 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.5 2.7.6a2 2 0 0 1 1.9 2.2z"/>
+            </svg>
+            <a href="tel:+917349130365">+91 7349130365</a>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <rect x="2.5" y="4.5" width="19" height="15" rx="2"/>
+              <path d="M2.5 6.5l9.5 7 9.5-7"/>
+            </svg>
+            <a href="mailto:evara@gmail.com">evara@gmail.com</a>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <path d="M12 21s7-6.3 7-11.5A7 7 0 0 0 5 9.5C5 14.7 12 21 12 21z"/>
+              <circle cx="12" cy="9.5" r="2.3"/>
+            </svg>
+            <span>Near Kaup Beach, Kaup, Udupi, Karnataka</span>
+          </li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="footer__bottom">
+      <p>&copy; <span id="footerYear"></span> Evara Beach Resort. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="Script.js?v=7"></script>
+</body>
+</html>
